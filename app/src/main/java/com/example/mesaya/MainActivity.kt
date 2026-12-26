@@ -1,47 +1,68 @@
+
 package com.example.mesaya
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModelProvider
+import com.example.mesaya.data.repository.ReservasRepositoryImpl
+import com.example.mesaya.presentation.screen.ReservasScreen
+import com.example.mesaya.presentation.viewmodel.ReservasViewModel
+import com.example.mesaya.presentation.viewmodel.ReservasViewModelFactory
 import com.example.mesaya.ui.theme.MesaYaTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val reservasViewModel: ReservasViewModel by lazy {
+
+        val repositorio = ReservasRepositoryImpl()
+
+        val factory = ReservasViewModelFactory(
+            repositorio
+        )
+
+        ViewModelProvider(
+            this,
+            factory
+        )[ReservasViewModel::class.java]
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        Log.d(
+            "MesaYaLifecycle",
+            "onCreate: actividad creada"
+        )
+
         enableEdgeToEdge()
+
         setContent {
             MesaYaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                ReservasScreen(
+                    viewModel = reservasViewModel
+                )
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    override fun onResume() {
+        super.onResume()
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MesaYaTheme {
-        Greeting("Android")
+        Log.d(
+            "MesaYaLifecycle",
+            "onResume: actividad visible e interactiva"
+        )
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        Log.d(
+            "MesaYaLifecycle",
+            "onPause: actividad pierde el foco"
+        )
     }
 }
