@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.mesaya.domain.usecase.CancelarReservaTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T22:24:29.195Z" hostname="DESKTOP-6C6RQB3" time="0.016">
+  <properties/>
+  <testcase name="rechazarCancelacionDeReservaInexistente" classname="com.example.mesaya.domain.usecase.CancelarReservaTest" time="0.012"/>
+  <testcase name="rechazarCancelacionConExactamenteDosHoras" classname="com.example.mesaya.domain.usecase.CancelarReservaTest" time="0.001"/>
+  <testcase name="cancelarReservaConMasDeDosHoras" classname="com.example.mesaya.domain.usecase.CancelarReservaTest" time="0.002"/>
+  <testcase name="rechazarCancelacionConMenosDeDosHoras" classname="com.example.mesaya.domain.usecase.CancelarReservaTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
