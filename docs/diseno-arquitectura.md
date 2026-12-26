@@ -1,6 +1,4 @@
-﻿
-
-# MesaYa - Diseño y arquitectura
+﻿# MesaYa - Diseño y arquitectura
 
 ## 1. Información del proyecto
 
@@ -160,11 +158,11 @@ y comunicación remota mediante una API REST.
 
 flowchart TD
 
-&#x20;   subgraph P\["Presentación"]
+&#x20;   subgraph P["Presentación"]
 
-&#x20;       UI\["Interfaz Jetpack Compose"]
+&#x20;       UI["Interfaz Jetpack Compose"]
 
-&#x20;       VM\["ReservasViewModel - StateFlow"]
+&#x20;       VM["ReservasViewModel - StateFlow"]
 
 &#x20;       UI -->|Acciones| VM
 
@@ -172,13 +170,13 @@ flowchart TD
 
 &#x20;   end
 
-&#x20;   subgraph D\["Dominio"]
+&#x20;   subgraph D["Dominio"]
 
-&#x20;       CU\["Casos de uso"]
+&#x20;       CU["Casos de uso"]
 
-&#x20;       E\["Entidad Reserva"]
+&#x20;       E["Entidad Reserva"]
 
-&#x20;       R\["Interfaz ReservasRepository"]
+&#x20;       R["Interfaz ReservasRepository"]
 
 &#x20;       CU --> E
 
@@ -186,13 +184,13 @@ flowchart TD
 
 &#x20;   end
 
-&#x20;   subgraph DA\["Datos"]
+&#x20;   subgraph DA["Datos"]
 
-&#x20;       RI\["Repositorio en memoria"]
+&#x20;       RI["Repositorio en memoria"]
 
-&#x20;       DB\["Room - almacenamiento futuro"]
+&#x20;       DB["Room - almacenamiento futuro"]
 
-&#x20;       API\["API REST - servicio futuro"]
+&#x20;       API["API REST - servicio futuro"]
 
 &#x20;       RI -.-> DB
 
@@ -236,21 +234,21 @@ integra adecuadamente con Jetpack Compose.
 
 ## 7. Flujo de datos
 
-1\. El usuario realiza una acción desde la interfaz.
+1. El usuario realiza una acción desde la interfaz.
 
-2\. La vista comunica la acción al ViewModel.
+2. La vista comunica la acción al ViewModel.
 
-3\. El ViewModel ejecuta el caso de uso correspondiente.
+3. El ViewModel ejecuta el caso de uso correspondiente.
 
-4\. El caso de uso verifica las reglas de negocio.
+4. El caso de uso verifica las reglas de negocio.
 
-5\. El repositorio consulta o modifica los datos.
+5. El repositorio consulta o modifica los datos.
 
-6\. El resultado retorna al ViewModel.
+6. El resultado retorna al ViewModel.
 
-7\. El ViewModel actualiza el estado mediante StateFlow.
+7. El ViewModel actualiza el estado mediante StateFlow.
 
-8\. La interfaz observa el nuevo estado y se actualiza.
+8. La interfaz observa el nuevo estado y se actualiza.
 
 Este flujo mantiene una separación clara entre la
 
@@ -306,6 +304,4 @@ de la arquitectura.
 
 &#x20; Prentice Hall.
 
-&#x20; 
-
-
+&#x20;
